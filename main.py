@@ -1,5 +1,7 @@
 from fastapi import FastAPI, Body, Path, Query, Request, HTTPException, Depends
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse
+from pathlib import Path as FilePath
 from pydantic import BaseModel, Field
 from typing import Optional
 from user_jwt import createToken, validateToken
@@ -56,7 +58,7 @@ def login(user: User):
 
 @app.get("/", tags=['inicio'])
 def read_root():
-    return HTMLResponse('<h2>Hola mundo!</h2>')
+    return FileResponse(FilePath(__file__).parent / 'frontend' / 'index.html')
 
 @app.get('/movies', tags=['Movies:'], dependencies=[Depends(BearerJWT())])
 def get_movies():
